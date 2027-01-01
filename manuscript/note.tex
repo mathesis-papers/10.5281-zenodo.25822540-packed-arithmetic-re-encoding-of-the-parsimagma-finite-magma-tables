@@ -1,0 +1,351 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Packed arithmetic re-encoding of the parsimagma finite magma tables},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Finite magmas, arithmetic decoding and polynomial expressibility; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\FF}{\mathbb F}
+\newcommand{\NN}{\mathbb N}
+\title{Packed arithmetic re-encoding of the parsimagma finite magma tables}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Standard digit encoding of Garc\'ia-Morales~\cite{garcia2015,garcia2026}
+represents every binary operation on a fixed finite nonempty carrier by one
+natural number, decoded by division, exponentiation and remainder.
+Perassi's report~\cite[Section~4, ``Results'', pp.~3--4, 5 September 2026]{perassi-report}
+answers the polynomial-representation part of table re-encoding with a
+99-model census and a carrier-6 exception.
+For all 100 countermodels in Perassi and the Claude agent's public
+\emph{parsimagma} collection~\cite{perassi}, including the six-element
+polynomial obstruction, the decoded operations reproduce the equation truth
+values; the maximum packed length is 93 bits.
+Perassi and the Claude agent already ran this packing of the same 100 tables
+through the competition judge, with all 100 certificates accepted under both
+policies~\cite{footprint}; we add the written proof and exact cell and truth-value checks.
+We independently reproduce the polynomial census reported by
+Perassi~\cite[Section~4]{perassi-report}, allowing all relabellings:
+32 constant or affine, 22 quadratic, 7 cubic, and 11 quartic prime-field models,
+27 models affine over $\FF_2^2$, and one model with a polynomial obstruction
+over $\mathbb Z/6\mathbb Z$. The original-label quintic becomes affine after an explicit relabelling,
+accounting for the change from 31 to 32 constant or affine rows.
+\end{abstract}
+
+\section{Introduction}
+Perassi's report~\cite[Section~4, ``Results'', pp.~3--4]{perassi-report}
+records a 44-table re-encoding experiment and asks ``how far that re-encoding
+reaches''. It answers the polynomial-representation part with a 99-model census
+and a carrier-6 exception. Using standard digit encoding, we give a packed
+arithmetic representation of every binary operation on a fixed finite nonempty
+carrier. All 100 tables in the selected \emph{parsimagma} corpus,
+including its six-element polynomial obstruction, have this representation.
+Perassi and the Claude agent already ran this packing of the same 100 tables
+through the competition judge, with all 100 certificates accepted under both
+policies~\cite{footprint}; we add the written proof and exact cell and truth-value checks.
+Acceptance under a judge's declaration allow-list and size cap is a separate
+question, not measured by the calculations here.
+
+Perassi and the Claude agent's public \emph{parsimagma} README describes
+ring constructions through polynomial identities~\cite[``How it works'']{perassi-readme};
+the 100 false-verdict certificates selected here use explicit operation tables
+written as string literals~\cite{perassi}.
+In our own terms, the representation question is whether polynomial
+expressibility is needed to replace such a table by one arithmetic operation.
+The digit function presented by
+Garc\'ia-Morales~\cite[equation~(2), p.~4]{garcia-original} gives this decoder;
+see also the finite-function formula~\cite[equations~(10), (24), pp.~5--6, 8]{garcia2015}
+and Garc\'ia Morales's magma coding~\cite[Theorem~1.7, p.~16; Definition~2.11, p.~26]{garcia2026}. We give the complete binary-table proof,
+independently reproduce Perassi's census~\cite[Section~4]{perassi-report}
+under all relabellings, and give explicit five-element affine coordinates
+and a short proof of the reported six-element obstruction. Packed-table lookup also
+occurs in Ma, Zhang and C\'azares~\cite[Section~3.5, p.~5]{cascade}; the present
+note records the decoding argument and its exact coverage of the specified collection.
+
+\section{Exact arithmetic decoding}
+An operation table on $\{0,\ldots,n-1\}$ is a matrix
+$A=(a_{ij})_{0\leq i,j<n}$ with $0\leq a_{ij}<n$.
+The following is the binary-table specialization of the standard digit
+encoding~\cite{garcia2015,garcia2026}.
+\begin{proposition}\label{prop:packing}
+Let $n\geq2$ be an integer and let $A=(a_{ij})_{0\leq i,j<n}$
+be an operation table on $\{0,\ldots,n-1\}$, so $0\leq a_{ij}<n$.
+Set
+\[
+ T=\sum_{i,j=0}^{n-1}a_{ij}n^{ni+j}.
+\]
+Then $0\leq T<n^{n^2}$ and, for every $0\leq i,j<n$,
+\[
+ a_{ij}=\left\lfloor\frac{T}{n^{ni+j}}\right\rfloor\bmod n.
+ \tag{1}
+\]
+For $n=1$, the unique operation has $T=0$, and the same decoding expression
+equals zero.
+\end{proposition}
+\begin{proof}
+For $n\geq2$, flatten the table as $d_k=a_{ij}$ for $k=ni+j$.
+Every integer $0\leq k<n^2$ has exactly one such pair $(i,j)$.
+For a fixed $k$, split the sum as
+\[
+ T=L+n^k d_k+n^{k+1}H,\qquad
+ L=\sum_{\ell<k}d_\ell n^\ell,\quad
+ H=\sum_{\ell>k}d_\ell n^{\ell-k-1}.
+\]
+The geometric sum gives $0\leq L\leq(n-1)\sum_{\ell<k}n^\ell=n^k-1$,
+including $L=0$ when $k=0$. Thus
+$\lfloor T/n^k\rfloor=d_k+nH$, whose remainder modulo $n$ is $d_k$.
+Similarly, $T\leq(n-1)\sum_{k=0}^{n^2-1}n^k=n^{n^2}-1$.
+When $n=1$, the sole table entry is zero, $1^0=1$, and $0\bmod1=0$.
+\end{proof}
+Consequently any finite nonempty operation admits this representation,
+whether or not it is polynomial over a proposed ring. For $n\geq2$ the literal
+needs at most $\lceil n^2\log_2 n\rceil$ binary digits, with zero given length
+zero. This bounds the integer literal, not the entire certificate.
+
+The decoded operation and the original table agree pointwise. This is also
+the basis of identity testing by codes in Garc\'ia Morales~\cite[Propositions~2.28 and~2.30, p.~30]{garcia2026}. By induction
+on terms, variables have the same values under each assignment, and a product
+has the same value because its two subterms and the operation agree.
+Hence every equation, its universal closure, and any implication between such
+identities have the same truth value in the two presentations of this carrier.
+
+\section{The hundred-model census}
+We use every row with verdict \texttt{false} in
+\texttt{sprint12-certificates.json} in Perassi and the Claude agent's collection at commit
+\texttt{2e53f04}~\cite{perassi}. There are 43 tables of size 2, 28 of size 3,
+27 of size 4, one of size 5, and one of size 6. These are certificate-row
+counts, not counts of distinct isomorphism classes. The packed operations agree
+with all 917 entries. Exhaustive evaluation of each premise and conclusion
+gives the same truth values in both encodings: the premise holds universally
+and the conclusion has a counterassignment in all 100 cases. Counting both
+encodings gives 15,764 equation assignments. The longest packed integer
+has 93 binary digits.
+
+For prime carriers, degree means the minimum total degree over all
+relabellings, with individual degrees reduced below the characteristic.
+The vector-space category uses a bijection of the four labels with $\FF_2^2$;
+it is not a claim about affine operations on $\mathbb Z/4\mathbb Z$.
+Perassi's report already gives the polynomial census and the carrier-6
+exception~\cite[Section~4]{perassi-report}. Our independent calculation,
+minimizing over all relabellings, gives these mutually exclusive categories:
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Representation & Number of tables\\
+\midrule
+Constant or affine over a prime field & 32\\
+Minimum total degree 2 over a prime field & 22\\
+Minimum total degree 3 over a prime field & 7\\
+Minimum total degree 4 over a prime field & 11\\
+Affine over $\FF_2^2$, not affine over $\mathbb Z/4\mathbb Z$ & 27\\
+Not polynomial over $\mathbb Z/6\mathbb Z$ under any relabelling & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Completeness of the finite calculation.}
+For $p\in\{2,3,5\}$ we enumerate every permutation $\phi$ of the carrier and
+interpolate the relabelled table
+$\phi(a_{\phi^{-1}(u),\phi^{-1}(v)})$ in the basis
+$u^r v^s$, $0\leq r,s<p$. The interpolation matrix in one variable is
+invertible: a polynomial of degree less than $p$ vanishing on all $p$ field
+elements is zero. Applying this in each variable gives uniqueness and
+existence for the square table matrix. Reducing by $u^p=u$ and $v^p=v$
+does not increase total degree, so the unique reduced representative has
+minimum degree among all representatives with those labels. The minimum
+over all $p!$ permutations is therefore the required minimum up to relabelling.
+An additional calculation obtains the same degrees from mixed forward
+differences: the Newton basis $\binom{u}{r}\binom{v}{s}$ has leading monomial
+$u^rv^s/(r!s!)$, with invertible denominator for $r,s<p$, so the highest
+nonzero mixed difference has the same total degree.
+
+For each four-element model we enumerate all 24 relabellings and test
+$f(u,v)=Au+Bv+c$, allowing every binary $2\times2$ matrix $A,B$ through
+their two columns. We also test every $au+bv+c$ modulo 4 under all
+24 relabellings; none succeeds. The six-element case is covered by the
+explicit argument in Section~\ref{sec:six}. The accompanying source archive \texttt{source-v1.zip} contains \texttt{verify.py}, \texttt{crosscheck.py}, and all 100 input tables.
+The programs implement these finite tests and provide a second calculation
+using mixed differences and direct affine identities; its README gives the
+commands and expected outputs.
+
+\begin{proposition}\label{prop:five}
+The operation on $\{0,1,2,3,4\}$ recorded as
+\texttt{order5\_normal\_0003} in the public certificate collection~\cite{perassi},
+with table displayed below, has minimum total degree one over $\FF_5$ after
+relabelling.
+\end{proposition}
+\begin{proof}
+Its table and a bijection $\phi:\{0,\ldots,4\}\to\FF_5$ are
+\[
+ A=\begin{pmatrix}
+ 0&2&3&4&1\\2&1&4&0&3\\3&4&2&1&0\\4&0&1&3&2\\1&3&0&2&4
+ \end{pmatrix},\qquad
+ (\phi(0),\ldots,\phi(4))=(0,1,3,4,2).
+\]
+Substitution in all 25 entries gives
+$\phi(a_{ij})=3\phi(i)+3\phi(j)\pmod5$.
+For explicit comparison, both sides form the matrix
+\[
+ \begin{pmatrix}
+ 0&3&4&2&1\\3&1&2&0&4\\4&2&3&1&0\\2&0&1&4&3\\1&4&0&3&2
+ \end{pmatrix}.
+\]
+Thus the operation is $u\star v=3u+3v$ in these coordinates.
+It is not constant, so its minimum degree is one.
+\end{proof}
+This is the sole prime-field row whose degree changes when relabelling is allowed.
+Its reduced polynomial with the original labels has total degree five:
+its degree-five homogeneous part is $u^2v^3+u^3v^2$ over $\FF_5$, with no
+higher-degree terms. Thus Perassi's reported split of 31 constant or affine
+rows and one quintic~\cite[Section~4]{perassi-report} agrees with the fixed-label
+calculation; minimizing over relabellings gives 32 constant or affine rows
+and no quintic. The total in the polynomial or vector-affine classes remains 99.
+The change comes from conjugating the operation by a bijection of labels,
+rather than reducing a degree-five monomial by $u^5=u$.
+
+\section{The six-element obstruction}\label{sec:six}
+Perassi's report identifies the carrier-6 exception by failure of
+Chinese-remainder factorization~\cite[Section~4]{perassi-report}.
+The following argument proves the obstruction for every relabelling.
+\begin{proposition}\label{prop:six}
+The operation on $\{0,1,2,3,4,5\}$ recorded as
+\texttt{order5\_normal\_0029} in the public certificate collection~\cite{perassi},
+with table displayed below, cannot become a polynomial operation on
+$\mathbb Z/6\mathbb Z$ under any relabelling.
+\end{proposition}
+\begin{proof}
+The table is
+\[
+ A=\begin{pmatrix}
+ 0&0&0&0&0&3\\1&1&1&0&5&0\\2&2&2&4&0&0\\
+ 3&3&3&4&2&3\\4&4&4&4&5&1\\5&5&5&0&5&3
+ \end{pmatrix}.
+\]
+Every polynomial operation modulo 6 preserves congruence modulo 2:
+addition and multiplication preserve that congruence, and so does each
+polynomial built from them. Under a relabelling this would induce a
+congruence $\sim$ on the table with two classes of size three.
+The class containing 5 contains some $j\ne5$. The first row then forces
+\[
+ 3=a_{0,5}\sim a_{0,j}=0.
+\]
+Applying the second row to $3\sim0$ gives
+$0=a_{1,3}\sim a_{1,0}=1$.
+Thus the class containing 0 must be exactly $\{0,1,3\}$.
+The other class contains 2, 4 and 5, but the second row gives
+\[
+ a_{1,2}=1\not\sim5=a_{1,4},
+\]
+contradicting compatibility with $2\sim4$.
+No such congruence exists, which excludes every relabelling.
+\end{proof}
+The packed encoding nevertheless represents this table by
+Proposition~\ref{prop:packing}. Thus nonpolynomiality is not an obstruction
+to the arithmetic encoding.
+
+\section{Verification and scope}
+The written proofs establish exact decoding on every finite nonempty carrier,
+preservation of equation truth values, the five-element affine representation,
+and the six-element polynomial obstruction. The finite calculations establish
+the stated census on precisely the 100 selected certificate rows. In particular,
+\texttt{verify.py} checks all 917 cells and evaluates both equations on every
+assignment in each encoding. The separate \texttt{crosscheck.py} confirms the
+packed digits by repeated division, the prime-field degrees by mixed forward
+differences, the four-element affine identities, the explicit five-element
+coordinates and all ten balanced partitions of the six-element carrier.
+Mathlib's \href{https://github.com/leanprover-community/mathlib4/blob/20a33163469d8d0df55453a54ee7f50899515406/Mathlib/Algebra/BigOperators/Fin.lean}{\texttt{finFunctionFinEquiv}}
+gives the equivalence between functions $\operatorname{Fin}(k)\to\operatorname{Fin}(m)$
+and $\operatorname{Fin}(m^k)$, using the weighted sum and quotient--remainder
+inverse. Taking $m=n$ and $k=n^2$ gives the generic finite-function encoding
+underlying Proposition~\ref{prop:packing}; the flattening of a binary table and
+the subsequent term argument are written here. The census and the two
+exceptional-table arguments are written proofs and finite calculations.
+
+Perassi and the Claude agent's \emph{packed-table-footprint} collection already
+implemented this packing formula for the same 100 countermodels~\cite{footprint}.
+Its recorded experiment accepted all 100 packed certificates under both the
+official and zero-axiom policies in that fixed environment; the arithmetic
+calculations above concern operation tables and equation truth values.
+
+\paragraph{Dependency scope.}
+Lean tracks a proof declaration's axiom dependencies transitively~\cite{lean}.
+An arithmetic definition of an operation alone does not determine the
+dependency set of the proof certifying a counterexample. A paired certificate
+comparison must keep the model, goal, tactic, environment, and policy fixed
+and compare the resulting declarations, their permitted constants, and their
+sizes. Equation~(1) proves representation correctness; it does not by itself
+establish an empty dependency set, acceptance under a declaration allow-list,
+or a proof-size bound. Those properties are distinct from the finite
+integer calculations reported above.
+
+This result was found with trureturing, the authors' AI orchestration system;
+its Codex agents wrote the proof, and the note is deposited only after an
+independent review passes it.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{perassi-report}
+Carlo Perassi, \emph{A self-contained solver for magma law implications, with
+kernel-checked certificates}, Zenodo, latest version of 5 September 2026,
+Section~4, ``Results''.
+\url{https://doi.org/10.5281/zenodo.22398301}.
+Concept DOI: \url{https://doi.org/10.5281/zenodo.22214743}.
+\bibitem{perassi}
+Carlo Perassi and the Claude agent, \emph{parsimagma}, public certificate collection,
+commit \texttt{2e53f04}, 5 September 2026.
+\texttt{dist/solo/certificates/sprint12-certificates.json}.
+\url{https://github.com/carlok/parsimagma/tree/2e53f040e648432f47e29b33f3547395b87bd367/dist/solo/certificates}.
+\bibitem{perassi-readme}
+Carlo Perassi and the Claude agent, \emph{parsimagma}, README, ``How it works'',
+commit \texttt{2e53f04}, 5 September 2026.
+\url{https://github.com/carlok/parsimagma/blob/2e53f040e648432f47e29b33f3547395b87bd367/README.md}.
+\bibitem{cascade}
+Haobo Ma, Wenlin Zhang and Manuel Israel C\'azares,
+\emph{A Certificate-Producing Cascade for Equational Implication: The SAIR EQT2 Stage 2 Solver},
+arXiv:2609.00706v1, 1 September 2026, Section~3.5, p.~5.
+\url{https://arxiv.org/abs/2609.00706v1}.
+\bibitem{garcia-original}
+Vladimir Garcia-Morales, \emph{Quantum Mechanics and the Principle of Least Radix Economy},
+\emph{Foundations of Physics} 45 (2015), 295--332.
+\url{https://doi.org/10.1007/s10701-015-9865-x}.
+Author version arXiv:1401.0963v5, 8 January 2015, equation~(2), printed p.~4.
+\url{https://arxiv.org/abs/1401.0963v5}.
+\bibitem{garcia2015}
+V. Garc\'ia-Morales, \emph{Digital calculus: Cellular automata dynamics in closed form},
+arXiv:1505.02543v2, 31 July 2015, equations~(10) and~(24), pp.~5--6, 8.
+\url{https://arxiv.org/abs/1505.02543v2}.
+\bibitem{garcia2026}
+Vladimir Garc\'ia Morales, \emph{Digital Finite Group Theory},
+arXiv:2611.03074v2, 14 December 2026, Theorem~1.7, p.~16;
+Definition~2.11, p.~26; Propositions~2.28 and~2.30, p.~30.
+\url{https://arxiv.org/abs/2611.03074v2}.
+\bibitem{footprint}
+Carlo Perassi and the Claude agent, \emph{Paired axiom-footprint test for the packed table encoding},
+README and \texttt{judge\_run.py}, commit \texttt{9e1aa53}, 22 November 2026.
+\url{https://github.com/carlok/packed-table-footprint/tree/9e1aa533924d83f46e3c15ff22c6d5716f2aa579}.
+\bibitem{lean}
+The Lean development team, \emph{The Lean Language Reference}, Chapter 8,
+``Axioms'', Sections 8.3 and 8.5, on transitive axiom dependencies.
+Accessed 31 December 2026.
+\url{https://lean-lang.org/doc/reference/latest/Axioms/}.
+\end{thebibliography}
+\smallskip\noindent\small
+\copyright\ 2026 Haobo Ma and Wenlin Zhang.
+This note is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

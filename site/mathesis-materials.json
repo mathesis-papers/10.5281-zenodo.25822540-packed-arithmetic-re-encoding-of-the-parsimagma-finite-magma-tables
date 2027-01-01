@@ -1,0 +1,14 @@
+{
+  "doi": null,
+  "reading": {
+    "en": "https://papers.trureturing.org/10.5281-zenodo.25822540-packed-arithmetic-re-encoding-of-the-parsimagma-finite-magma-tables/en/",
+    "zh": "https://papers.trureturing.org/10.5281-zenodo.25822540-packed-arithmetic-re-encoding-of-the-parsimagma-finite-magma-tables/zh/"
+  },
+  "repository_url": "https://github.com/mathesis-papers/10.5281-zenodo.25822540-packed-arithmetic-re-encoding-of-the-parsimagma-finite-magma-tables",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/10.5281-zenodo.25822540-packed-arithmetic-re-encoding-of-the-parsimagma-finite-magma-tables/",
+  "slides": [],
+  "version": 1,
+  "visualizations": [],
+  "work": "perassi-parsimagma-packed-tables-census"
+}

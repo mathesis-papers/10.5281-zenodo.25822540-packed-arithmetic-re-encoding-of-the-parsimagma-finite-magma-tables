@@ -1,0 +1,56 @@
+{
+  "archive_bytes": 23198,
+  "archive_sha256": "464861d2171490b5052ee0f6e52860ea3cdc3cb9dacbb7b637c1f54d28521f68",
+  "format": "zip",
+  "gap": null,
+  "members": {
+    "versions/v1/manuscript/LICENSE-parsimagma.txt": {
+      "archive_path": "LICENSE-parsimagma.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "versions/v1/manuscript/NOTICE-parsimagma.txt": {
+      "archive_path": "NOTICE-parsimagma.txt",
+      "bytes": 410,
+      "sha256": "a45e1ddc31326bedafd6f8a406bd3acc2df1f665b94059e79a10b7be4402e87f"
+    },
+    "versions/v1/manuscript/README.md": {
+      "archive_path": "README.md",
+      "bytes": 6340,
+      "sha256": "a09e054e06690a71624a359577068233cd2f0c66c189c73ef66bc4ff54d6e6fa"
+    },
+    "versions/v1/manuscript/SHA256SUMS": {
+      "archive_path": "SHA256SUMS",
+      "bytes": 649,
+      "sha256": "06ec461f09b185444fefafbd19a3a5cfea4dcc89ed98805d6798fadcb58107b1"
+    },
+    "versions/v1/manuscript/countermodels.json": {
+      "archive_path": "countermodels.json",
+      "bytes": 30250,
+      "sha256": "c77d87136131e3616ba285ada6b8af81ec0d1fa682c4e21a77f5a1139b594e98"
+    },
+    "versions/v1/manuscript/crosscheck.py": {
+      "archive_path": "crosscheck.py",
+      "bytes": 4536,
+      "sha256": "ca692817d785d9e9dfa9fd00ea57c7fec7a1fe05315950e46244354e6bdb936c"
+    },
+    "versions/v1/manuscript/metadata.json": {
+      "archive_path": "metadata.json",
+      "bytes": 3188,
+      "sha256": "f02c79988c4b04113a573f867ae8bcf7eb56ab840be91405caed8f3a9640f540"
+    },
+    "versions/v1/manuscript/note.tex": {
+      "archive_path": "note.tex",
+      "bytes": 18550,
+      "sha256": "eb07e4cfb91e42246934dc0f349e3b82dd985bab4bc1c65c1d7faf710fb511d1"
+    },
+    "versions/v1/manuscript/verify.py": {
+      "archive_path": "verify.py",
+      "bytes": 10750,
+      "sha256": "56bff6ce425c3fe3037cd54ac603b70a0286a5f488574222b33ab31270f35c2e"
+    }
+  },
+  "schema": "mathesis.manuscript-members.v1",
+  "state": "available",
+  "version": 1
+}
